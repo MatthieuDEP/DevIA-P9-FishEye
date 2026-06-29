@@ -4,6 +4,9 @@ import styles from "./MediaCard.module.css";
 
 export default function MediaCard({ media, onOpen, onLike }) {
   const { title, image, video } = media;
+  const videoPoster = video
+    ? `/${video.replace(/\.mp4$/i, "-poster.jpg")}`
+    : null;
 
   return (
     <article className={styles.card}>
@@ -24,6 +27,8 @@ export default function MediaCard({ media, onOpen, onLike }) {
         ) : (
           <video
             src={`/${video}`}
+            alt={title}
+            poster={videoPoster}
             className={styles.video}
             muted
             preload="metadata"

@@ -8,7 +8,7 @@ export default function Header({ showTitle = true }) {
       <Link href="/" aria-label="Accueil FishEye" className={styles.homeLink}>
         <Image
           src="/logoFisheye.png"
-          alt=""
+          alt="Accueil FishEye"
           width={200}
           height={50}
           priority

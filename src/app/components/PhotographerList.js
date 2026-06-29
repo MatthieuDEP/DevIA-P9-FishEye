@@ -4,9 +4,9 @@ import styles from "./PhotographerList.module.css";
 export default function PhotographerList({ photographers }) {
   return (
     <ul className={styles.list}>
-      {photographers.map((photographer) => (
+      {photographers.map((photographer, index) => (
         <li key={photographer.id}>
-          <PhotographerCard photographer={photographer} />
+          <PhotographerCard photographer={photographer} priority={index < 3} />
         </li>
       ))}
     </ul>

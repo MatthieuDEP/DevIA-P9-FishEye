@@ -29,7 +29,7 @@ export default function ContactModal({
       overlayClassName={styles.overlay}
       dialogClassName={styles.modal}
     >
-      <header className={styles.header}>
+      <div className={styles.header}>
         <h2 id="contact-title">
           Contactez-moi
           <span>{photographerName}</span>
@@ -48,7 +48,7 @@ export default function ContactModal({
             height={42}
           />
         </button>
-      </header>
+      </div>
 
       <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.field}>
@@ -58,6 +58,7 @@ export default function ContactModal({
             id="contact-first-name"
             name="firstName"
             type="text"
+            autoComplete="given-name"
             required
           />
         </div>
@@ -68,6 +69,7 @@ export default function ContactModal({
             id="contact-last-name"
             name="lastName"
             type="text"
+            autoComplete="family-name"
             required
           />
         </div>
@@ -78,6 +80,7 @@ export default function ContactModal({
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
             required
           />
         </div>

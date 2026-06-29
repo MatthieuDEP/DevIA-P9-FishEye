@@ -26,11 +26,29 @@ export default function Modal({
   onKeyDown,
 }) {
   const dialogRef = useRef(null);
+  const overlayRef = useRef(null);
 
   useEffect(() => {
     const returnFocusElement = returnFocusRef?.current;
+    const overlayElement = overlayRef.current;
+    const backgroundElements = [...document.body.children].filter(
+      (element) =>
+        element !== overlayElement &&
+        !element.contains(overlayElement) &&
+        element.tagName !== "SCRIPT",
+    );
+    const previousBackgroundState = backgroundElements.map((element) => ({
+      element,
+      inert: element.inert,
+      ariaHidden: element.getAttribute("aria-hidden"),
+    }));
 
     document.body.classList.add(styles.bodyLocked);
+    backgroundElements.forEach((element) => {
+      element.inert = true;
+      element.setAttribute("aria-hidden", "true");
+    });
+
     const focusFrame = requestAnimationFrame(() => {
       initialFocusRef?.current?.focus();
     });
@@ -38,6 +56,15 @@ export default function Modal({
     return () => {
       cancelAnimationFrame(focusFrame);
       document.body.classList.remove(styles.bodyLocked);
+      previousBackgroundState.forEach(({ element, inert, ariaHidden }) => {
+        element.inert = inert;
+
+        if (ariaHidden === null) {
+          element.removeAttribute("aria-hidden");
+        } else {
+          element.setAttribute("aria-hidden", ariaHidden);
+        }
+      });
       requestAnimationFrame(() => returnFocusElement?.focus());
     };
   }, [initialFocusRef, returnFocusRef]);
@@ -92,6 +119,7 @@ export default function Modal({
 
   return createPortal(
     <div
+      ref={overlayRef}
       className={`${styles.overlay} ${overlayClassName}`}
       onClick={handleBackdropClick}
     >

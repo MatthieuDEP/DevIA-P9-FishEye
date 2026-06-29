@@ -14,6 +14,9 @@ export default function Lightbox({
 }) {
   const closeButtonRef = useRef(null);
   const activeMedia = medias[activeIndex];
+  const videoPoster = activeMedia.video
+    ? `/${activeMedia.video.replace(/\.mp4$/i, "-poster.jpg")}`
+    : null;
 
   const showPrevious = useCallback(() => {
     onIndexChange(
@@ -80,9 +83,10 @@ export default function Lightbox({
             <video
               key={activeMedia.id}
               src={`/${activeMedia.video}`}
+              poster={videoPoster}
               className={styles.video}
               controls
-              autoPlay
+              preload="metadata"
               aria-label={activeMedia.title}
             >
               Votre navigateur ne prend pas en charge cette vidéo.

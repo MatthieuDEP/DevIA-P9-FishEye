@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./PhotographerCard.module.css";
 
-export default function PhotographerCard({ photographer }) {
+export default function PhotographerCard({ photographer, priority = false }) {
   const { id, name, portrait, city, country, tagline, price } = photographer;
 
   return (
@@ -14,10 +14,11 @@ export default function PhotographerCard({ photographer }) {
       >
         <Image
           src={`/${portrait}`}
-          alt={name}
+          alt={`Portrait de ${name}`}
           width={200}
           height={200}
           className={styles.portrait}
+          loading={priority ? "eager" : "lazy"}
         />
         <h2>{name}</h2>
       </Link>
